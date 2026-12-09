@@ -1,0 +1,94 @@
+/* ==========================================================
+   FintechPay - Arquivo de estilos de ENTRADA (fonte)
+   ----------------------------------------------------------
+   Este arquivo NÃO é carregado direto pela página.
+   O Tailwind lê este arquivo + as classes usadas no index.html
+   e gera o arquivo final: css/style.css
+   Comando (opcional, só se quiser regenerar):
+   npx @tailwindcss/cli -i ./src/input.css -o ./css/style.css
+   ========================================================== */
+
+@import "tailwindcss";
+
+/* ----------------------------------------------------------
+   1. IDENTIDADE VISUAL (tokens do sistema FintechPay)
+   Cada cor vira classe do Tailwind automaticamente:
+   ex.: bg-marca, text-marinho, text-entrada, text-saida
+   ---------------------------------------------------------- */
+@theme {
+  /* Cores da marca (vindas das telas da Fase 2) */
+  --color-marca: #2563eb;        /* azul dos botões */
+  --color-marca-escura: #1d4ed8; /* azul ao passar o mouse */
+  --color-marca-clara: #eff6ff;  /* fundo suave dos ícones */
+  --color-marinho: #0f172a;      /* títulos, saldo e cartão */
+  --color-entrada: #059669;      /* créditos (verde) */
+  --color-saida: #dc2626;        /* débitos (vermelho) */
+  --color-fundo: #f8fafc;        /* fundo da página */
+
+  /* Fonte única do sistema (sem download: usa a fonte do computador) */
+  --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Raio padrão de todos os cartões */
+  --radius-cartao: 1.25rem;
+}
+
+/* ----------------------------------------------------------
+   2. ESTILOS BASE (valem para a página toda)
+   ---------------------------------------------------------- */
+@layer base {
+  body {
+    @apply bg-fundo font-sans text-marinho antialiased;
+  }
+}
+
+/* ----------------------------------------------------------
+   3. COMPONENTES PADRÃO (Gestalt: SIMILARIDADE)
+   Todo cartão, título e botão do mesmo tipo usa a mesma
+   classe, então todos ficam iguais em qualquer parte da tela.
+   ---------------------------------------------------------- */
+@layer components {
+  /* Cartão branco padrão de todos os blocos */
+  .cartao {
+    @apply rounded-cartao border border-slate-200 bg-white p-5 shadow-sm sm:p-6;
+  }
+
+  /* Título de cada bloco */
+  .titulo-secao {
+    @apply text-base font-semibold text-marinho;
+  }
+
+  /* Texto de apoio (rótulos e descrições) */
+  .texto-apoio {
+    @apply text-sm text-slate-500;
+  }
+
+  /* Botões de ação rápida (PIX, Pagar, Transferir, Extrato) */
+  .botao-acao {
+    @apply flex flex-col items-center justify-center gap-2 rounded-2xl bg-marca-clara px-2 py-4
+           text-xs font-semibold text-marca transition-colors
+           hover:bg-marca hover:text-white
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca;
+  }
+
+  /* Ícone dentro dos botões de ação */
+  .icone-acao {
+    @apply h-6 w-6;
+  }
+
+  /* Botões secundários (Ver senha, Gerar virtual, Bloquear, Filtrar) */
+  .botao-secundario {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200
+           bg-slate-50 px-3 py-2 text-xs font-semibold text-marinho transition-colors
+           hover:border-marca hover:text-marca;
+  }
+
+  /* Círculo do ícone de cada movimentação */
+  .icone-movimento {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full;
+  }
+
+  /* Valores em dinheiro: números com largura igual (alinham na coluna) */
+  .valor {
+    font-variant-numeric: tabular-nums;
+  }
+}
